@@ -27,7 +27,7 @@ public class AdminController {
 		UserResponseDTO response=new UserResponseDTO();
 		response.setId(user.getId());
 		response.setUsername(user.getUsername());
-		response.setEmial(user.getEmail());
+		response.setEmail(user.getEmail());
 		return ResponseEntity.ok(response);
 		
 		
