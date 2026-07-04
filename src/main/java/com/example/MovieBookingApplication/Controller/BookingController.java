@@ -25,6 +25,7 @@ public class BookingController {
 	
 	@PostMapping("/createbooking")
 	public ResponseEntity<Booking> createBooking(@RequestBody BookingDTO bookingDTO){
+		System.out.println("Controller reached");
 		return ResponseEntity.ok(bookingService.createBooking(bookingDTO));
 		
 	}

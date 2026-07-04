@@ -18,7 +18,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
-
+import jakarta.persistence.Column;
 @Entity
 @Data
 @Table(name="booking")
@@ -27,10 +27,13 @@ public class Booking {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Long id;
 	private Integer numberOfSeats;
-	private LocalDateTime bookingTime;
+	//private LocalDateTime bookingTime;
 	private Double price;
 	@Enumerated(EnumType.STRING)
 	private BookingStatus bookingStatus;
+	
+	@Column(columnDefinition = "DATETIME")
+	private LocalDateTime bookingTime;
 	
 	@ElementCollection(fetch=FetchType.EAGER)
 	@CollectionTable(name="booking_seat_numbers")
@@ -38,6 +41,7 @@ public class Booking {
 	
 	@ManyToOne(fetch=FetchType.EAGER)
 	@JoinColumn(name="user_id",nullable=false)
+	@JsonIgnore
 	private User user;
 	
 	@ManyToOne(fetch=FetchType.EAGER)

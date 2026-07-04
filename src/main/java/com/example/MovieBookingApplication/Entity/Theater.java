@@ -2,6 +2,8 @@ package com.example.MovieBookingApplication.Entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,7 @@ public class Theater {
 	private String theaterScreenType;
 	
 	@OneToMany(mappedBy="theater",fetch=FetchType.LAZY)
+	@JsonIgnore
 	private List<Show> show;
 
 }

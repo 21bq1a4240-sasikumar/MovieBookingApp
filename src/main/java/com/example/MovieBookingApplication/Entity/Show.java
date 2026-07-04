@@ -1,6 +1,7 @@
 package com.example.MovieBookingApplication.Entity;
 
 import java.time.LocalDateTime;
+import jakarta.persistence.Column;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -24,8 +25,10 @@ public class Show {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Long id;
-	private LocalDateTime showTime;
+	//private LocalDateTime showTime;
 	private Double price;
+	@Column(columnDefinition = "DATETIME")
+	private LocalDateTime showTime;
 	
 	@ManyToOne(fetch=FetchType.EAGER)
 	@JoinColumn(name="movie_id",nullable=false)
